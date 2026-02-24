@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub 🍽️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f5f6fa;
+    }
+
+    header {
+        background: linear-gradient(135deg, #ff4e50, #f9d423);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .food-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+    }
+
+    .food-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .food-card:hover {
+        transform: scale(1.03);
+    }
+
+    .food-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+    }
+
+    .food-info {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .price {
+        color: #ff4e50;
+        font-weight: bold;
+        margin: 8px 0;
+    }
+
+    button {
+        background: #ff4e50;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #e84343;
+    }
+
+    .cart {
+        margin-top: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        align-items: center;
+    }
+
+    .cart-item button {
+        background: crimson;
+        padding: 4px 8px;
+        border-radius: 5px;
+    }
+
+    .total {
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    footer {
+        margin-top: 40px;
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ FoodieHub</h1>
+    <p>Order your favourite food</p>
+</header>
+
+<div class="container">
+
+    <!-- ================= FOOD ITEMS (10) ================= -->
+    <div class="food-grid">
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg">
+            <div class="food-info">
+                <h3>Cheese Pizza</h3>
+                <p class="price">₹199</p>
+                <button onclick="addToCart('Cheese Pizza',199)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/1639567/pexels-photo-1639567.jpeg">
+            <div class="food-info">
+                <h3>Chicken Burger</h3>
+                <p class="price">₹149</p>
+                <button onclick="addToCart('Chicken Burger',149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg">
+            <div class="food-info">
+                <h3>Creamy Pasta</h3>
+                <p class="price">₹179</p>
+                <button onclick="addToCart('Creamy Pasta',179)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg">
+            <div class="food-info">
+                <h3>Chicken Biryani</h3>
+                <p class="price">₹249</p>
+                <button onclick="addToCart('Chicken Biryani',249)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg">
+            <div class="food-info">
+                <h3>French Fries</h3>
+                <p class="price">₹99</p>
+                <button onclick="addToCart('French Fries',99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg">
+            <div class="food-info">
+                <h3>Fried Chicken</h3>
+                <p class="price">₹229</p>
+                <button onclick="addToCart('Fried Chicken',229)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg">
+            <div class="food-info">
+                <h3>Veg Sandwich</h3>
+                <p class="price">₹129</p>
+                <button onclick="addToCart('Veg Sandwich',129)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg">
+            <div class="food-info">
+                <h3>Ice Cream</h3>
+                <p class="price">₹89</p>
+                <button onclick="addToCart('Ice Cream',89)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/2103949/pexels-photo-2103949.jpeg">
+            <div class="food-info">
+                <h3>Noodles</h3>
+                <p class="price">₹159</p>
+                <button onclick="addToCart('Noodles',159)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg">
+            <div class="food-info">
+                <h3>Chocolate Cake</h3>
+                <p class="price">₹199</p>
+                <button onclick="addToCart('Chocolate Cake',199)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= CART ================= -->
+    <div class="cart">
+        <h2>🛒 Your Cart</h2>
+        <div id="cart-items"></div>
+        <p class="total">Total: ₹<span id="total">0</span></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 FoodieHub | Frontend Mini Project</p>
+</footer>
+
+<script>
+    let total = 0;
+
+    function addToCart(item, price) {
+        const cart = document.getElementById("cart-items");
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <span>${item} - ₹${price}</span>
+            <button onclick="removeItem(this, ${price})">❌</button>
+        `;
+
+        cart.appendChild(div);
+        total += price;
+        document.getElementById("total").innerText = total;
+    }
+
+    function removeItem(btn, price) {
+        btn.parentElement.remove();
+        total -= price;
+        document.getElementById("total").innerText = total;
+    }
+</script>
+
+</body>
+</html>
